@@ -1,0 +1,40 @@
+"""
+AI Adaptive Onboarding Engine — FastAPI Entry Point
+====================================================
+
+Lightweight application shell that mounts route modules and configures
+middleware. All domain logic lives in ``services/``.
+"""
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from routes.analyze import router as analyze_router
+
+app = FastAPI(
+    title="AI Adaptive Onboarding Engine",
+    description=(
+        "Upload a resume and job description to receive a structured "
+        "skill-gap analysis, personalised learning path, and resource "
+        "recommendations."
+    ),
+    version="0.1.0",
+)
+
+# ── CORS — allow the React dev server ────────────────────────────
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# ── Mount routes ─────────────────────────────────────────────────
+app.include_router(analyze_router)
+
+
+@app.get("/")
+async def root():
+    """Health-check / landing endpoint."""
+    return {"status": "ok", "service": "AI Adaptive Onboarding Engine"}
