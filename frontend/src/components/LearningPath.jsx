@@ -1,42 +1,115 @@
-export default function LearningPath({ path }) {
+const SKILL_DEPENDENCIES = {
+  "Machine Learning": ["Python", "Statistics", "Data Preprocessing"],
+  "Deep Learning": ["Machine Learning"],
+  "Algorithms": ["Data Structures"],
+  "Data Preprocessing": ["Python"],
+  "Feature Engineering": ["Data Preprocessing"],
+};
+
+export default function LearningPath({ path, resources, resumeSkills = [] }) {
   if (!path?.length) return null;
 
+  const resumeMap = {};
+  (resumeSkills || []).forEach((s) => { resumeMap[s.name] = s.level; });
+
   return (
-    <div className="animate-fade-up stagger-3">
-      <div className="glass-panel rounded-3xl p-6 md:p-8 relative overflow-hidden group">
-        <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000 -z-10" />
+    <div className="space-y-12">
+      <div>
+        <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-2">Curriculum Roadmap</h2>
+        <p className="text-sm text-[var(--color-text-muted)] leading-relaxed max-w-xl">
+          Algorithmically generated sequence based on prerequisite dependencies.
+          Prioritized to build foundational proficiency before advanced specialization.
+        </p>
+      </div>
 
-        <div className="flex items-center gap-4 mb-8">
-          <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-500/30 backdrop-blur-md">
-            <svg className="w-6 h-6 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
-            </svg>
-          </div>
-          <div>
-            <h2 className="text-xl font-bold text-[var(--color-text-primary)]">Strategic Roadmap</h2>
-            <p className="text-sm font-medium text-[var(--color-text-secondary)]">Optimized sequence to overcome deficiencies</p>
-          </div>
-        </div>
+      <div className="space-y-8 relative">
+        {/* Continuous Line */}
+        <div className="absolute left-[23px] top-4 bottom-4 w-px bg-[var(--color-border)] z-0" />
 
-        <div className="relative pl-2 md:pl-4">
-          {/* Connecting line */}
-          <div className="absolute left-[27px] md:left-[35px] top-6 bottom-6 w-0.5 bg-gradient-to-b from-emerald-500 via-emerald-500/20 to-transparent" />
+        {path.map((skill, idx) => {
+          const stepResources = resources?.[skill] || [];
+          const prerequisites = SKILL_DEPENDENCIES[skill] || [];
+          const knownPrereqs = prerequisites.filter(p => resumeMap[p]);
 
-          <div className="space-y-4">
-            {path.map((step, idx) => (
-              <div key={step} className="relative flex items-center gap-5 md:gap-6 group/item">
-                {/* Step number node */}
-                <div className="relative z-10 flex items-center justify-center w-10 h-10 -ml-1 shrink-0 rounded-full bg-[var(--color-surface-overlay)] border-[3px] border-[var(--color-surface-raised)] ring-2 ring-emerald-500/30 group-hover/item:ring-emerald-400 group-hover/item:border-emerald-500/20 transition-all duration-300">
-                  <span className="text-sm font-bold text-emerald-400">{idx + 1}</span>
-                </div>
-                {/* Step content */}
-                <div className="flex-1 rounded-2xl glass-card px-5 py-4 group-hover/item:border-emerald-500/30 group-hover/item:shadow-[0_4px_15px_rgba(16,185,129,0.05)] group-hover/item:translate-x-1 transition-all duration-300">
-                  <p className="text-[15px] font-semibold text-[var(--color-text-primary)]">{step}</p>
-                </div>
+          return (
+            <div key={skill} className="relative z-10 pl-16 group">
+              {/* Dot */}
+              <div className="absolute left-0 top-1.5 w-[48px] h-[48px] rounded-full surface-section flex items-center justify-center border-[var(--color-border)] group-hover:border-[var(--color-accent)]/40 transition-colors shadow-lg shadow-black/50 overflow-hidden">
+                <span className="text-[11px] font-bold text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)] duration-300">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
               </div>
-            ))}
-          </div>
-        </div>
+
+              <div className="surface-section p-6 md:p-8 animate-fade-up" style={{ animationDelay: `${idx * 0.1}s` }}>
+                <div className="flex items-start justify-between gap-4 mb-4">
+                  <div className="flex-1">
+                    <h3 className="text-lg font-bold text-[var(--color-text-primary)] tracking-wide">{skill}</h3>
+
+                    {/* Logic Visibility: Prerequisites */}
+                    {prerequisites.length > 0 && (
+                      <div className="mt-2 flex flex-wrap gap-2 items-center text-[10px] font-bold tracking-widest uppercase">
+                        <p className="text-[var(--color-text-muted)]">Prerequisites:</p>
+                        {prerequisites.map(p => (
+                          <span
+                            key={p}
+                            className={`px-2 py-0.5 rounded-md border ${resumeMap[p] ? 'border-[var(--color-success)]/30 text-[var(--color-success)] bg-[var(--color-success)]/5' : 'border-[var(--color-border)] text-[var(--color-text-muted)]'}`}
+                          >
+                            {p}{resumeMap[p] ? ' (Known)' : ''}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div className="inline-flex shrink-0 px-3 py-1 bg-[var(--color-accent)]/5 border border-[var(--color-accent)]/15 rounded-md text-[10px] font-bold text-[var(--color-accent)] uppercase tracking-widest mt-1">
+                    Target {idx + 1}
+                  </div>
+                </div>
+
+                {/* Meta explanation */}
+                <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed mb-6">
+                  {prerequisites.length > 0
+                    ? `Algorithm detected dependency chain. Foundations ${knownPrereqs.length > 0 ? `verified: ${knownPrereqs.join(', ')}` : 'missing'}.`
+                    : `Fundamental skill node. Essential for downstream specializations.`
+                  }
+                </p>
+
+                {/* Resource Micro-Cards */}
+                {stepResources.length > 0 && (
+                  <div className="space-y-3">
+                    <p className="text-[10px] font-bold text-[var(--color-text-muted)] uppercase tracking-widest">Recommended Training</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {stepResources.map((res, rIdx) => (
+                        <div key={rIdx} className="surface-card p-4 border-[var(--color-border-subtle)] hover:border-[var(--color-accent-secondary)]/30 group/res transition-all">
+                          <div className="flex items-start gap-3">
+                            <div className="w-8 h-8 rounded-lg bg-[var(--color-accent-secondary)]/10 flex items-center justify-center shrink-0">
+                              <svg className="w-4 h-4 text-[var(--color-accent-secondary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+                              </svg>
+                            </div>
+                            <div>
+                              <p className="text-sm font-semibold text-[var(--color-text-primary)] group-hover/res:text-[var(--color-accent-secondary)] transition-colors line-clamp-2">{res}</p>
+                              <p className="text-[11px] text-[var(--color-text-muted)] mt-1 uppercase tracking-wider font-bold">Training Module</p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Philosophy Callout */}
+      <div className="surface-section p-8 border-l-2 !border-[var(--color-accent-secondary)] bg-gradient-to-r from-[var(--color-accent-secondary)]/5 to-transparent">
+        <h4 className="text-sm font-bold text-[var(--color-text-primary)] uppercase tracking-widest mb-2">Dependency Engine Logic</h4>
+        <p className="text-xs text-[var(--color-text-muted)] leading-loose max-w-2xl">
+          The roadmap above is not a random list. It is a topologically sorted sequence generated via Depth-First Search (DFS)
+          on a Skill Dependency Graph. Shared primitives have been deduplicated, and verified foundation skills have
+          been factored into the pruning logic to ensure a curated, high-efficiency trajectory.
+        </p>
       </div>
     </div>
   );

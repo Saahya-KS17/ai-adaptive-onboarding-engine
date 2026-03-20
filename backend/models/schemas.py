@@ -29,16 +29,21 @@ class SkillGap(BaseModel):
     )
 
 
-class AnalysisResponse(BaseModel):
-    """Top-level response returned by POST /analyze.
+class MetricSummary(BaseModel):
+    """Simple, deterministic metrics quantifying the analysis output."""
+    skills_extracted: int
+    gap_count: int
+    path_length: int
+    efficiency_score: float
 
-    Every field is populated by a dedicated service module so each piece
-    can be swapped out independently (e.g. plug in an LLM for
-    skill_extraction without touching gap_analysis).
-    """
+
+class AnalysisResponse(BaseModel):
+    """Top-level response returned by POST /analyze."""
     resume_skills: List[SkillEntry]
     jd_skills: List[SkillEntry]
     skill_gaps: List[SkillGap]
     learning_path: List[str]
     resources: Dict[str, List[str]]
     reasoning: Dict[str, str]
+    metrics: Optional[MetricSummary] = None
+
