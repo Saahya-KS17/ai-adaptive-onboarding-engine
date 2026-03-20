@@ -181,8 +181,8 @@ Returns a realistic payload with 15 resume skills, 9 gaps, full learning path, c
 
 ## Future Scope
 
-- RAG-based resource recommendations
-- LLM-generated dependency graphs
-- User accounts + progress tracking
-- Skill validation quizzes
-- Advanced PDF parsing (multi-column, tables)
+- **Dynamic Dependency Graphs**: Generating context-aware DAGs directly from LLM inferences for niche fields.
+- **Portfolio-driven Roadmaps**: Linking skill gaps to specific hands-on project ideas and open-source contributions.
+- **Automated Skill Validation**: LLM-generated quizzes and verification steps at the end of every curriculum node.
+- **RAG for Resource Mapping**: Integrating vector search to query live course documentation and academic indices.
+- **Advanced Document Parsing**: Transitioning to OCR-based extractors for high-fidelity multi-column PDF support.
