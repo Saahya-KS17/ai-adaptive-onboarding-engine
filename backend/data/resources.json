@@ -1,0 +1,284 @@
+{
+    "Software Development": [
+        "The Pragmatic Programmer (Book)",
+        "Clean Code by Robert C. Martin",
+        "CS50: Introduction to Computer Science"
+    ],
+    "Design Patterns": [
+        "Refactoring Guru — Design Patterns",
+        "Head First Design Patterns (Book)",
+        "SourceMaking — Design Patterns & Refactoring"
+    ],
+    "System Architecture": [
+        "System Design Primer (GitHub)",
+        "Fundamentals of Software Architecture (O'Reilly)",
+        "Architecture Patterns with Python (Book)"
+    ],
+    "System Design": [
+        "Grokking the System Design Interview",
+        "Designing Data-Intensive Applications (Kleppmann)"
+    ],
+    "Reliability Engineering": [
+        "Google Site Reliability Engineering (SRE) Book",
+        "SRE Fundamentals (Coursera)"
+    ],
+    "Scalability Engineering": [
+        "High Scalability (blog.highscalability.com)",
+        "Scalability Rules (Book)"
+    ],
+    "Programming": [
+        "FreeCodeCamp — Programming for Beginners",
+        "Computer Science 101 (Stanford)"
+    ],
+    "Coding Standards": [
+        "Google Style Guides (GitHub)",
+        "Airbnb JavaScript Style Guide"
+    ],
+    "Code Reviews": [
+        "Google's Engineering Practices: How to do code review",
+        "The Art of Code Review (Blog)"
+    ],
+    "Source Control Management": [
+        "Git Pro Book",
+        "GitHub Skills — Interactive Learning",
+        "Learn Git Branching (Game)"
+    ],
+    "Build Processes": [
+        "Continuous Delivery (Jez Humble)",
+        "CI/CD with GitHub Actions (Docs)"
+    ],
+    "Operations": [
+        "The Phoenix Project (Book)",
+        "DevOps Handbook",
+        "Introduction to Site Reliability Engineering"
+    ],
+    "Computer Science": [
+        "CS50 (Harvard YouTube)",
+        "Teach Yourself CS (teachyourselfcs.com)"
+    ],
+    "Python": [
+        "Python for Everybody (Coursera)",
+        "CS50 Python (Harvard)",
+        "Real Python Tutorials"
+    ],
+    "JavaScript": [
+        "JavaScript.info — Modern JS Tutorial",
+        "Eloquent JavaScript (Free Book)",
+        "Codecademy JavaScript Course"
+    ],
+    "TypeScript": [
+        "TypeScript Official Handbook",
+        "Total TypeScript by Matt Pocock"
+    ],
+    "React": [
+        "React Official Docs (react.dev)",
+        "Frontend Masters React Path",
+        "Scrimba Learn React for Free"
+    ],
+    "Node.js": [
+        "Node.js Official Docs",
+        "The Odin Project — Node.js",
+        "Backend Development Bootcamp (Udemy)"
+    ],
+    "Data Structures": [
+        "DSA in C++ (GeeksforGeeks)",
+        "Algorithms Specialization (Stanford, Coursera)"
+    ],
+    "Algorithms": [
+        "MIT 6.006 Introduction to Algorithms",
+        "LeetCode Curated Problem Sets",
+        "Abdul Bari Algorithms (YouTube)"
+    ],
+    "Machine Learning": [
+        "Andrew Ng — Machine Learning Specialization (Coursera)",
+        "Hands-On ML with Scikit-Learn (O'Reilly)",
+        "StatQuest ML Playlist (YouTube)"
+    ],
+    "Deep Learning": [
+        "Deep Learning Specialization (Coursera)",
+        "fast.ai Practical Deep Learning",
+        "3Blue1Brown Neural Networks (YouTube)"
+    ],
+    "Data Analysis": [
+        "Python for Data Analysis (O'Reilly)",
+        "Kaggle Pandas Course",
+        "Google Data Analytics Certificate (Coursera)"
+    ],
+    "SQL": [
+        "SQLBolt Interactive Tutorial",
+        "Mode Analytics SQL Tutorial",
+        "W3Schools SQL Reference"
+    ],
+    "Docker": [
+        "Docker Official Getting Started",
+        "TechWorld with Nana — Docker Tutorial (YouTube)",
+        "Play with Docker (Interactive Labs)"
+    ],
+    "Kubernetes": [
+        "Kubernetes Official Docs",
+        "KodeKloud Kubernetes Course",
+        "Nana Kubernetes Tutorial (YouTube)"
+    ],
+    "AWS": [
+        "AWS Certified Cloud Practitioner (Coursera)",
+        "AWS Skill Builder (Free)",
+        "Stephane Maarek AWS Course (Udemy)"
+    ],
+    "Azure": [
+        "Microsoft Learn — Azure Fundamentals",
+        "AZ-900 Certification Prep"
+    ],
+    "GCP": [
+        "Google Cloud Skills Boost",
+        "GCP Associate Cloud Engineer Prep"
+    ],
+    "Git": [
+        "Pro Git Book (Free)",
+        "Atlassian Git Tutorials",
+        "Learn Git Branching (Interactive)"
+    ],
+    "CI/CD": [
+        "GitHub Actions Documentation",
+        "GitLab CI/CD Tutorials",
+        "Jenkins Getting Started Guide"
+    ],
+    "REST API": [
+        "RESTful Web Services (O'Reilly)",
+        "Postman Learning Center",
+        "MDN HTTP Guide"
+    ],
+    "GraphQL": [
+        "How to GraphQL (howtographql.com)",
+        "Apollo GraphQL Docs",
+        "GraphQL Official Learn"
+    ],
+    "Java": [
+        "Java Programming MOOC (University of Helsinki)",
+        "Head First Java (O'Reilly)",
+        "Baeldung Java Tutorials"
+    ],
+    "C++": [
+        "LearnCpp.com",
+        "C++ Primer (Book)",
+        "The Cherno C++ Series (YouTube)"
+    ],
+    "Go": [
+        "A Tour of Go (Official)",
+        "Go by Example",
+        "Let's Go (Alex Edwards)"
+    ],
+    "Rust": [
+        "The Rust Programming Language (The Book)",
+        "Rustlings Exercises",
+        "Rust by Example"
+    ],
+    "HTML": [
+        "MDN HTML Basics",
+        "freeCodeCamp Responsive Web Design"
+    ],
+    "CSS": [
+        "MDN CSS Reference",
+        "CSS Tricks — Flexbox & Grid Guides",
+        "Kevin Powell CSS Videos (YouTube)"
+    ],
+    "Tailwind CSS": [
+        "Tailwind CSS Official Docs",
+        "Tailwind UI Components"
+    ],
+    "FastAPI": [
+        "FastAPI Official Tutorial",
+        "TestDriven.io FastAPI Course"
+    ],
+    "Django": [
+        "Django Official Tutorial",
+        "Django for Beginners (Book)",
+        "CS50 Web Programming with Django"
+    ],
+    "Flask": [
+        "Flask Official Docs",
+        "Miguel Grinberg Flask Mega-Tutorial"
+    ],
+    "MongoDB": [
+        "MongoDB University (Free Courses)",
+        "The MongoDB Manual"
+    ],
+    "PostgreSQL": [
+        "PostgreSQL Official Tutorial",
+        "Supabase Docs (Postgres-based)"
+    ],
+    "Redis": [
+        "Redis University (Free)",
+        "Redis Official Documentation"
+    ],
+    "Linux": [
+        "Linux Journey (linuxjourney.com)",
+        "The Linux Command Line (Free Book)"
+    ],
+    "Networking": [
+        "Computer Networking: A Top-Down Approach (Kurose)",
+        "Cisco Networking Academy"
+    ],
+    "Cybersecurity": [
+        "Cybrary Free Courses",
+        "TryHackMe (Interactive Labs)",
+        "CompTIA Security+ Study Guide"
+    ],
+    "NLP": [
+        "Hugging Face NLP Course",
+        "Stanford CS224N (YouTube)",
+        "spaCy 101 Tutorial"
+    ],
+    "Computer Vision": [
+        "Stanford CS231N (YouTube)",
+        "PyImageSearch Tutorials",
+        "OpenCV Official Docs"
+    ],
+    "Feature Engineering": [
+        "Feature Engineering for ML (Coursera)",
+        "Applied Feature Engineering (YouTube Series)",
+        "Kaggle Feature Engineering Micro-Course"
+    ],
+    "Agile": [
+        "Scrum Guide (Official)",
+        "Atlassian Agile Coach",
+        "Mountain Goat Software Resources"
+    ],
+    "Testing": [
+        "Test-Driven Development by Example (Kent Beck)",
+        "pytest Documentation",
+        "JavaScript Testing (Jest Docs)"
+    ],
+    "DevOps": [
+        "The DevOps Handbook",
+        "KodeKloud DevOps Learning Path",
+        "Roadmap.sh DevOps Guide"
+    ],
+    "Terraform": [
+        "HashiCorp Learn — Terraform",
+        "Terraform Up & Running (O'Reilly)"
+    ],
+    "Power BI": [
+        "Microsoft Learn — Power BI",
+        "Guy in a Cube (YouTube)"
+    ],
+    "Tableau": [
+        "Tableau Public Gallery & Tutorials",
+        "Tableau Official Training"
+    ],
+    "Excel": [
+        "ExcelJet Formulas & Functions",
+        "Microsoft 365 Training Center"
+    ],
+    "Communication": [
+        "Coursera — Improving Communication Skills",
+        "Harvard ManageMentor — Communication"
+    ],
+    "Leadership": [
+        "Dare to Lead by Brené Brown",
+        "Coursera — Leadership Specialization"
+    ],
+    "Project Management": [
+        "Google Project Management Certificate (Coursera)",
+        "PMI Learning Resources"
+    ]
+}
