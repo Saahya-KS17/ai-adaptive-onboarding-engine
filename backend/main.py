@@ -10,8 +10,8 @@ import os
 from dotenv import load_dotenv
 
 # Load environment variables from .env file in the root directory
-# Use absolute path: backend/main.py -> up 2 levels -> root -> .env
-env_path = os.path.join(os.path.dirname(__file__), "../../.env")
+# Use absolute path: backend/main.py -> up 1 level -> root -> .env
+env_path = os.path.join(os.path.dirname(__file__), "../.env")
 load_dotenv(dotenv_path=env_path)
 
 from fastapi import FastAPI

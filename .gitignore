@@ -1,40 +1,29 @@
 # =========================
 # Python Backend
 # =========================
-.venv/
-env/
 venv/
-ENV/
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 .env
-.env.local
-.env.*.local
 *.sqlite3
 
 # =========================
-# Node / Vite Frontend
+# Node Frontend
 # =========================
 node_modules/
 dist/
-dist-ssr/
 build/
-*.local
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-pnpm-debug.log*
 
 # =========================
 # VS Code / IDE
 # =========================
 .vscode/
 .idea/
-.settings/
-.project
-.pydevproject
 
 # =========================
 # OS Files
@@ -46,26 +35,3 @@ Thumbs.db
 # Logs
 # =========================
 *.log
-logs/
-*.bak
-
-# =========================
-# Misc
-# =========================
-.pytest_cache/
-.coverage
-htmlcov/
-
-# =========================
-# ML Model Cache
-# =========================
-.cache/
-*.bin
-*.safetensors
-
-# =========================
-# Stray files
-# =========================
-elite_output_utf8_2.txt
-package-lock.json
-.gemini/

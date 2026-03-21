@@ -70,10 +70,12 @@ def extract_skills(text: str, source: str) -> List[Dict[str, Union[int, str]]]:
     system_prompt = (
         "You are an expert technical recruiter. Extract technical skills from the provided text.\n"
         "Return a JSON object where keys are skill names and values are proficiency levels.\n"
-        "Use this strict rubric:\n"
+        "Use this strict 5-level rubric:\n"
         "1: Beginner (foundational knowledge)\n"
-        "2: Intermediate (working knowledge)\n"
-        "3: Advanced (mastery/production experience)\n"
+        "2: Novice (basic implementation ability)\n"
+        "3: Intermediate (working knowledge)\n"
+        "4: Advanced (mastery/production experience)\n"
+        "5: Expert (architecture-level mastery)\n"
         "Return EXCLUSIVELY a JSON object. No extra text."
     )
 
@@ -144,11 +146,14 @@ def extract_skills(text: str, source: str) -> List[Dict[str, Union[int, str]]]:
         elif isinstance(v, str):
             if v.isdigit(): level = int(v)
             elif "begin" in v.lower(): level = 1
-            elif "inter" in v.lower(): level = 2
-            elif "adv" in v.lower(): level = 3
+            elif "novice" in v.lower(): level = 2
+            elif "inter" in v.lower(): level = 3
+            elif "adv" in v.lower(): level = 4
+            elif "expert" in v.lower(): level = 5
         
-        # Clamp levels to rubric range [1, 3]
-        level = max(1, min(3, level))
+        # Clamp levels to rubric range [1, 5]
+        level = max(1, min(5, level))
+
         normalized.append({"name": name, "level": level})
         seen.add(name.lower())
 
