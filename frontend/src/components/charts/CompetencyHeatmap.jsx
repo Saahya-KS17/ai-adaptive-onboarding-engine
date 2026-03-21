@@ -1,5 +1,5 @@
 const LEVELS = [1, 2, 3, 4, 5];
-const LEVEL_LABELS = ['Novice', 'Beginner', 'Intermediate', 'Advanced', 'Expert'];
+const LEVEL_LABELS = ['Beginner', 'Novice', 'Intermediate', 'Advanced', 'Expert'];
 
 function cellColor(skillLevel, col) {
   if (skillLevel === 0) return 'rgba(248,113,113,0.08)';
@@ -11,6 +11,9 @@ function cellColor(skillLevel, col) {
 }
 
 export default function CompetencyHeatmap({ resumeSkills = [] }) {
+  if (!resumeSkills || resumeSkills.length === 0) {
+    return <div className="text-gray-500 text-sm py-4">No skills available to display matrix.</div>;
+  }
   const skills = resumeSkills.slice(0, 12);
 
   return (

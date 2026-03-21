@@ -3,6 +3,9 @@ import {
 } from 'recharts';
 
 export default function SkillRadarChart({ resumeSkills = [], jdSkills = [] }) {
+  if (!resumeSkills.length && !jdSkills.length) {
+    return <div className="text-gray-500 text-sm text-center py-10">No skills to display.</div>;
+  }
   // Build unified domain data
   const allNames = [...new Set([...resumeSkills.map(s => s.name), ...jdSkills.map(s => s.name)])].slice(0, 10);
 

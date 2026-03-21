@@ -2,10 +2,15 @@ import { useApp } from '../context/AppContext';
 import EmptyState from '../components/ui/EmptyState';
 import GapBarChart from '../components/charts/GapBarChart';
 import ProgressRing from '../components/ui/ProgressRing';
+import { SkeletonGrid } from '../components/ui/LoadingSkeleton';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 export default function AnalyticsPage() {
-  const { analysisData } = useApp();
+  const { analysisData, loading } = useApp();
+
+  if (loading) {
+    return <SkeletonGrid count={3} />;
+  }
 
   if (!analysisData) {
     return <EmptyState icon="📊" title="No analytics data" description="Run an analysis first to view charts and metrics." />;

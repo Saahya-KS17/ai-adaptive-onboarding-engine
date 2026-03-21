@@ -43,6 +43,7 @@ def compute_gaps(
         current = resume_map.get(jd_skill["name"], 0)
         delta = jd_skill["level"] - current
         if delta > 0:
+            delta = min(5, delta)
             gaps.append({"name": jd_skill["name"], "gap": delta})
 
     gaps.sort(key=lambda g: g["gap"], reverse=True)

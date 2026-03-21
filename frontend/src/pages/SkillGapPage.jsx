@@ -2,8 +2,11 @@ import { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import EmptyState from '../components/ui/EmptyState';
 import SkillBadge from '../components/ui/SkillBadge';
+import { SkeletonGrid } from '../components/ui/LoadingSkeleton';
 
 const SEVERITY = {
+  5: { label: 'Severe',   color: '#ef4444' },
+  4: { label: 'High',     color: '#f97316' },
   3: { label: 'Critical', color: '#f87171' },
   2: { label: 'Moderate', color: '#f59e0b' },
   1: { label: 'Minor',    color: '#34d399' },
@@ -40,7 +43,11 @@ function GapCard({ skill, reasoning }) {
 }
 
 export default function SkillGapPage() {
-  const { analysisData } = useApp();
+  const { analysisData, loading } = useApp();
+
+  if (loading) {
+    return <SkeletonGrid count={4} />;
+  }
 
   if (!analysisData) {
     return <EmptyState icon="🔍" title="No gaps to show yet" description="Run an analysis first to see your skill gaps and AI reasoning." />;

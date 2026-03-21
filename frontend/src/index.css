@@ -746,3 +746,11 @@ body {
   font-size: 13px; color: #4b5563;
 }
 .upload-shortcut-text { color: #4b5563; }
+
+/* ════════════════════════════════════════════════════════════
+   HERO FIX (prevent background overlap)
+════════════════════════════════════════════════════════════ */
+.hero-section {
+  position: relative;
+  z-index: 10;
+}
