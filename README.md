@@ -185,8 +185,8 @@ if new_score < 0.65 → Reinforcement suggested
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/<your-org>/onboardiq.git
-cd onboardiq
+git clone https://github.com/Saahya-KS17/ai-adaptive-onboarding-engine.git
+cd ai-adaptive-onboarding-engine
 ```
 
 ### 2. Backend Setup
