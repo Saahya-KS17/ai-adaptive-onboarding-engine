@@ -142,3 +142,25 @@ export async function analyzeFiles(resumeFile, jdFile) {
 
   return res.json();
 }
+
+/** Fetch AI reasoning trace for a specific skill */
+export async function explainSkill(skillName) {
+  const res = await fetch(`${API_BASE}/explain`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ skill: skillName })
+  });
+  if (!res.ok) throw new Error('Explainability fetch failed');
+  return res.json();
+}
+
+/** Lightweight Progress loop to fetch/submit quizzes */
+export async function skillProgress(payload) {
+  const res = await fetch(`${API_BASE}/progress`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) throw new Error('Progress check failed');
+  return res.json();
+}

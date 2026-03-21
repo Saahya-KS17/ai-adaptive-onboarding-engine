@@ -25,7 +25,7 @@ export default function SkillRadarChart({ resumeSkills = [], jdSkills = [] }) {
         <PolarAngleAxis dataKey="subject" tick={{ fill: '#9ca3af', fontSize: 11, fontWeight: 600 }} />
         <PolarRadiusAxis angle={90} domain={[0, 5]} tick={{ fill: '#6b7280', fontSize: 9 }} tickCount={4} />
         <Radar name="You" dataKey="You" stroke="#a78bfa" fill="#a78bfa" fillOpacity={0.2} strokeWidth={2} dot={{ r: 3, fill: '#a78bfa' }} />
-        <Radar name="Required" dataKey="Required" stroke="#60a5fa" fill="#60a5fa" fillOpacity={0.15} strokeWidth={2} dot={{ r: 3, fill: '#60a5fa' }} />
+        <Radar name="Required" dataKey="Required" stroke="#34d399" fill="#34d399" fillOpacity={0.15} strokeWidth={2} dot={{ r: 3, fill: '#34d399' }} />
         <Legend wrapperStyle={{ fontSize: 12, color: '#9ca3af', paddingTop: 12 }} />
         <Tooltip
           contentStyle={{ background: 'rgba(15,15,20,0.95)', border: '1px solid rgba(167,139,250,0.2)', borderRadius: 12, fontSize: 12, color: '#e5e7eb' }}

@@ -18,6 +18,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from routes.analyze import router as analyze_router
+from routes.explain import router as explain_router
+from routes.progress import router as progress_router
 
 app = FastAPI(
     title="AI Adaptive Onboarding Engine",
@@ -40,6 +42,8 @@ app.add_middleware(
 
 # ── Mount routes ─────────────────────────────────────────────────
 app.include_router(analyze_router)
+app.include_router(explain_router)
+app.include_router(progress_router)
 
 
 @app.get("/")

@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 
 const NAV_ITEMS = [
-  { id: 'home',       label: 'Home',        icon: '🏠', protected: false },
-  { id: 'upload',     label: 'Upload',      icon: '📂', protected: false },
-  { id: 'gaps',       label: 'Skill Gaps',  icon: '🔍', protected: true  },
-  { id: 'competency', label: 'Competency',  icon: '🎯', protected: true  },
-  { id: 'analytics',  label: 'Analytics',   icon: '📊', protected: true  },
-  { id: 'roadmap',    label: 'Roadmap',     icon: '🗺️', protected: true  },
-  { id: 'curriculum', label: 'Curriculum',  icon: '📚', protected: true  },
+  { id: 'home', label: 'Home', icon: '🏠', protected: false },
+  { id: 'upload', label: 'Upload', icon: '📂', protected: false },
+  { id: 'gaps', label: 'Skill Gaps', icon: '🔍', protected: true },
+  { id: 'competency', label: 'Competency', icon: '🎯', protected: true },
+  { id: 'analytics', label: 'Analytics', icon: '📊', protected: true },
+  { id: 'roadmap', label: 'Roadmap', icon: '🗺️', protected: true },
+  { id: 'curriculum', label: 'Curriculum', icon: '📚', protected: true },
 ];
 
 export default function Sidebar({ activePage, analysisReady }) {
@@ -27,8 +27,16 @@ export default function Sidebar({ activePage, analysisReady }) {
     <aside className={`sidebar${expanded ? ' sidebar-expanded' : ' sidebar-collapsed'}`}>
       {/* Logo / toggle */}
       <button className="sidebar-logo" onClick={() => setExpanded(e => !e)}>
-        <span className="sidebar-logo-badge">AI</span>
-        {expanded && <span className="sidebar-logo-text">Onboarding</span>}
+        <div className="sidebar-logo-container">
+          <span className="sidebar-logo-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '18px', height: '18px' }}>
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+          </span>
+        </div>
+        {expanded && <span className="sidebar-logo-text">OnboardIQ</span>}
       </button>
 
       {/* Nav */}
@@ -59,19 +67,10 @@ export default function Sidebar({ activePage, analysisReady }) {
       </nav>
 
       {/* Analysis status footer */}
-      {expanded && (
+      {expanded && analysisReady && (
         <div className="sidebar-footer">
-          {analysisReady ? (
-            <>
-              <p className="sidebar-footer-label">Status</p>
-              <p className="sidebar-footer-value" style={{ color: '#34d399' }}>✓ Analysis Ready</p>
-            </>
-          ) : (
-            <>
-              <p className="sidebar-footer-label">Powered by</p>
-              <p className="sidebar-footer-value">Groq LLaMA 3.3</p>
-            </>
-          )}
+          <p className="sidebar-footer-label">Status</p>
+          <p className="sidebar-footer-value" style={{ color: '#34d399' }}>✓ Analysis Ready</p>
         </div>
       )}
     </aside>

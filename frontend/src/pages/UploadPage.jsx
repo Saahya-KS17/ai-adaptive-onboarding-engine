@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { useAnalysis } from '../hooks/useAnalysis';
 
@@ -43,6 +43,13 @@ export default function UploadPage() {
 
   const isMock = window.location.search.includes('mock=true');
 
+  useEffect(() => {
+    if (isMock) {
+      setResume({ name: 'sample_resume_john_doe.pdf' });
+      setJd({ name: 'sample_job_description_senior_dev.pdf' });
+    }
+  }, [isMock]);
+
   async function handleSubmit(e) {
     e.preventDefault();
     await runAnalysis(resume, jd);
@@ -63,13 +70,16 @@ export default function UploadPage() {
       <form onSubmit={handleSubmit}>
         <div className="glass-card upload-card">
           {isMock && (
-            <div className="alert alert-warning">
-              <span>⚡</span>
-              <span>Demo mode — mock data will be used (instant results)</span>
+            <div className="alert alert-warning" style={{ background: 'rgba(167, 139, 250, 0.15)', borderColor: '#a78bfa' }}>
+              <span style={{ fontSize: '18px' }}>✨</span>
+              <span>
+                <strong>This is how a sample analysis would look like.</strong><br/>
+                We've auto-loaded a sample resume and job description. Just click "Run Analysis" to see an instant demo!
+              </span>
             </div>
           )}
 
-          <div className="upload-grid">
+          <div className="upload-grid" style={{ pointerEvents: isMock ? 'none' : 'auto', opacity: isMock ? 0.8 : 1 }}>
             <FileDropZone
               label="Candidate Resume" file={resume} onPick={setResume}
               id="upload-resume" icon="📄"
@@ -96,8 +106,9 @@ export default function UploadPage() {
             id="submit-analysis" type="submit"
             disabled={!canSubmit}
             className={canSubmit ? 'btn-primary btn-full' : 'btn-disabled btn-full'}
+            style={{ marginTop: 8 }}
           >
-            {loading ? 'Analyzing…' : 'Run Analysis →'}
+            {loading ? 'Analyzing…' : (isMock ? 'Run Demo Analysis ✨' : 'Run Analysis →')}
           </button>
 
           {/* Retry link if error */}
